@@ -1,20 +1,25 @@
 [package]
 name = "dynaprune"
-version = "0.1.0-alpha.1"
-edition = "2024"
-authors = ["Sri Ram Sharma <193415805+sriramxdev@users.noreply.github.com>"]
+version = "0.1.0"
+edition = "2021"
+description = "Real-time, camera-agnostic skeletal landmark pruning and kinematic decimation engine"
 license = "MIT OR Apache-2.0"
-description = "A high-performance dynamic kinematic frame pruning engine built in Rust."
-repository = "https://github.com/sriramxdev/dynaprune"
-readme = "README.md"
+keywords = ["skeleton", "landmarks", "pruning", "computer-vision", "edge-ai"]
+categories = ["algorithms", "science", "computer-vision"]
+
+[lib]
+name = "dynaprune"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = []
+python = ["dep:pyo3", "dep:numpy"]
 
 [dependencies]
-clap = { version = "4.4", features = ["derive"], optional = true }
-rayon = "1.8"
+pyo3 = { version = "0.22", features = ["extension-module"], optional = true }
+numpy = { version = "0.22", optional = true }
 
-[dev-dependencies]
-criterion = "0.5"
-
-[[bench]]
-name = "prune_benchmark"
-harness = false
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

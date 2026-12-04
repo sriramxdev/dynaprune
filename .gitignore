@@ -1,5 +1,1 @@
 /target
-Cargo.lock
-*.so
-*.pyd
-*.whl
