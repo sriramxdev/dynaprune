@@ -14,6 +14,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy -- -D warnings
       - run: cargo clippy --features python -- -D warnings
@@ -23,8 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install maturin numpy
-      - run: maturin build --release
+      - run: maturin build --release --out dist
+      - run: pip install dist/*.whl && python -c "import numpy as np, dynaprune; p = dynaprune.DynaPrune(num_vertices=75); assert p.evaluate(np.zeros((75, 4), dtype=np.float32)).keep"
