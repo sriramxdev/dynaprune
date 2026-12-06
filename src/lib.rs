@@ -57,10 +57,10 @@ impl DynaPruneEngine {
         if config.num_vertices == 0 || config.channels < 2 {
             return Err("Invalid vertex or channel dimensions");
         }
-        if let Some((a, b)) = config.scale_anchor_pair {
-            if a >= config.num_vertices || b >= config.num_vertices || a == b {
-                return Err("Invalid scale_anchor_pair indices");
-            }
+        if let Some((a, b)) = config.scale_anchor_pair
+            && (a >= config.num_vertices || b >= config.num_vertices || a == b)
+        {
+            return Err("Invalid scale_anchor_pair indices");
         }
         // If no groups provided, default to a single group covering all vertices
         if config.groups.is_empty() {
@@ -140,7 +140,11 @@ impl DynaPruneEngine {
         let base_b = b * c;
         let dx = frame[base_a] - frame[base_b];
         let dy = frame[base_a + 1] - frame[base_b + 1];
-        let dz = if c >= 3 { frame[base_a + 2] - frame[base_b + 2] } else { 0.0 };
+        let dz = if c >= 3 {
+            frame[base_a + 2] - frame[base_b + 2]
+        } else {
+            0.0
+        };
         let span = (dx * dx + dy * dy + dz * dz).sqrt();
         span.max(1e-4)
     }
@@ -183,7 +187,9 @@ impl DynaPruneEngine {
                 if c >= 4 {
                     let conf_curr = frame[v * c + 3];
                     let conf_ref = ref_frame[v * c + 3];
-                    if conf_curr < self.config.min_confidence || conf_ref < self.config.min_confidence {
+                    if conf_curr < self.config.min_confidence
+                        || conf_ref < self.config.min_confidence
+                    {
                         continue;
                     }
                 }
@@ -220,9 +226,8 @@ impl DynaPruneEngine {
         let heartbeat = self.config.max_consecutive_drops > 0
             && self.consecutive_drops >= self.config.max_consecutive_drops;
 
-        let keep = triggered_by_group.is_some()
-            || global_score >= self.config.threshold
-            || heartbeat;
+        let keep =
+            triggered_by_group.is_some() || global_score >= self.config.threshold || heartbeat;
 
         // Update reference anchor ONLY when the current frame passes
         if keep {
@@ -241,3 +246,6 @@ impl DynaPruneEngine {
         })
     }
 }
+
+#[cfg(feature = "python")]
+mod python;
