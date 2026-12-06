@@ -164,8 +164,8 @@ impl DynaPruneEngine {
             self.kept_frames += 1;
             return Ok(PruneDecision {
                 keep: true,
-                global_score: f32::INFINITY,
-                group_scores: vec![f32::INFINITY; self.config.groups.len()],
+                global_score: <f32>::INFINITY,
+                group_scores: vec![<f32>::INFINITY; self.config.groups.len()],
                 triggered_by_group: None,
             });
         };
