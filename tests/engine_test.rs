@@ -25,7 +25,10 @@ fn test_first_frame_unconditional_anchor() {
 
     let f0 = make_frame(4);
     let d0 = engine.evaluate(&f0).unwrap();
-    assert!(d0.keep, "Frame 0 must always pass as initial reference anchor");
+    assert!(
+        d0.keep,
+        "Frame 0 must always pass as initial reference anchor"
+    );
     assert!(d0.global_score.is_infinite());
 
     // Identical second frame must be dropped
@@ -123,7 +126,10 @@ fn test_finger_group_or_gate_prevents_dilution() {
         "Finger motion must pass via local group OR-gate even when torso is still"
     );
     assert_eq!(decision.triggered_by_group, Some(1));
-    assert!(decision.global_score < 0.10, "Global average alone was diluted below threshold");
+    assert!(
+        decision.global_score < 0.10,
+        "Global average alone was diluted below threshold"
+    );
 }
 
 #[test]
@@ -157,7 +163,10 @@ fn test_cumulative_slow_drift_against_pinned_anchor() {
     let mut f3 = make_frame(1);
     f3[0] = 0.11;
     let d3 = engine.evaluate(&f3).unwrap();
-    assert!(d3.keep, "Cumulative slow movement must eventually pass against pinned anchor");
+    assert!(
+        d3.keep,
+        "Cumulative slow movement must eventually pass against pinned anchor"
+    );
 
     // Frame 4: small jitter to x = 0.13 (delta from new anchor 0.11 is only 0.02 -> dropped)
     let mut f4 = make_frame(1);
